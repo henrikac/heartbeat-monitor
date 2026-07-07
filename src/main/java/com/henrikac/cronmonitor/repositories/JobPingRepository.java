@@ -1,0 +1,12 @@
+package com.henrikac.cronmonitor.repositories;
+
+import com.henrikac.cronmonitor.models.Job;
+import com.henrikac.cronmonitor.models.JobPing;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+import java.util.UUID;
+
+public interface JobPingRepository extends JpaRepository<JobPing, UUID> {
+    List<JobPing> findByJobOrderByReceivedAtDesc(Job job);
+}
