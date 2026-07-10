@@ -4,6 +4,7 @@ import com.henrikac.heartbeatmonitor.dtos.JobCreateDto;
 import com.henrikac.heartbeatmonitor.dtos.JobReadDto;
 import com.henrikac.heartbeatmonitor.mappers.JobMapper;
 import com.henrikac.heartbeatmonitor.models.Job;
+import com.henrikac.heartbeatmonitor.models.User;
 import com.henrikac.heartbeatmonitor.repositories.JobRepository;
 import org.springframework.stereotype.Service;
 
@@ -22,21 +23,22 @@ public class JobService {
         this.jobMapper = jobMapper;
     }
 
-    public Job create(JobCreateDto dto) {
+    public Job create(JobCreateDto dto, User user) {
         Job job = this.jobMapper.fromCreateDto(dto);
+        job.setUser(user);
         return this.jobRepository.save(job);
     }
 
-    public List<Job> findAll() {
-        return this.jobRepository.findAll();
+    public List<Job> findByUser(User user) {
+        return this.jobRepository.findAllByUser(user);
     }
 
-    public Optional<Job> findById(UUID id) {
-        return this.jobRepository.findById(id);
+    public Optional<Job> findByIdAndUserId(UUID id, UUID userId) {
+        return this.jobRepository.findByIdAndUserId(id, userId);
     }
 
-    public Optional<Job> findByPingToken(String pingToken) {
-        return this.jobRepository.findByPingToken(pingToken);
+    public Optional<Job> findByPingTokenAndUserId(String pingToken, UUID userId) {
+        return this.jobRepository.findByPingTokenAndUserId(pingToken, userId);
     }
 
     public JobReadDto toReadDto(Job job) {
