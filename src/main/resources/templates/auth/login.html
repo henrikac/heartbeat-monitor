@@ -8,14 +8,14 @@
     </head>
     <body>
         <div layout:fragment="content">
-            <h2 class="text-center my-5">Login</h2>
+            <h2 class="text-center my-5">Log in</h2>
 
             <div class="row">
                 <div class="col-12 col-md-6 col-lg-4 mx-auto">
-                    <form method="POST">
+                    <form method="POST" th:action="@{/auth/login}">
                         <div class="mb-4">
                             <label class="form-label" for="email">Email</label>
-                            <input type="email" id="email" name="email" class="form-control" required/>
+                            <input type="email" id="email" name="username" class="form-control" required/>
                         </div>
                         <div class="mb-4">
                             <label class="form-label" for="password">Password</label>
@@ -25,6 +25,12 @@
                             <button type="submit" class="btn btn-primary">Login</button>
                         </div>
                     </form>
+
+                    <p class="mt-4 text-center">
+                        <small>
+                            Don't have an account? <a th:href="@{/auth/signup}">Sign up</a>
+                        </small>
+                    </p>
                 </div>
             </div>
         </div>
