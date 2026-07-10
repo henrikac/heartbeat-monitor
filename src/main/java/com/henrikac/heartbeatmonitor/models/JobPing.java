@@ -1,6 +1,6 @@
-package com.henrikac.cronmonitor.models;
+package com.henrikac.heartbeatmonitor.models;
 
-import com.henrikac.cronmonitor.enums.PingStatus;
+import com.henrikac.heartbeatmonitor.enums.PingStatus;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;

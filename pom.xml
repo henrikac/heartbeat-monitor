@@ -9,9 +9,9 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.henrikac</groupId>
-	<artifactId>cron-monitor</artifactId>
+	<artifactId>heartbeat-monitor</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
+    <name>heartbeat-monitor</name>
 	<description/>
 	<url/>
 	<licenses>

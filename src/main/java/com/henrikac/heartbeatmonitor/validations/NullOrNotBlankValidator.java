@@ -1,4 +1,4 @@
-package com.henrikac.cronmonitor.validations;
+package com.henrikac.heartbeatmonitor.validations;
 
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;

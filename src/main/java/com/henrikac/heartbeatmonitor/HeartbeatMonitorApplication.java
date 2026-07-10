@@ -1,13 +1,13 @@
-package com.henrikac.cronmonitor;
+package com.henrikac.heartbeatmonitor;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class CronMonitorApplication {
+public class HeartbeatMonitorApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(CronMonitorApplication.class, args);
+		SpringApplication.run(HeartbeatMonitorApplication.class, args);
 	}
 
 }

@@ -1,4 +1,4 @@
-package com.henrikac.cronmonitor.models;
+package com.henrikac.heartbeatmonitor.models;
 
 import jakarta.persistence.*;
 import lombok.Getter;

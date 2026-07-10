@@ -1,6 +1,6 @@
-package com.henrikac.cronmonitor.dtos;
+package com.henrikac.heartbeatmonitor.dtos;
 
-import com.henrikac.cronmonitor.validations.NullOrNotBlank;
+import com.henrikac.heartbeatmonitor.validations.NullOrNotBlank;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

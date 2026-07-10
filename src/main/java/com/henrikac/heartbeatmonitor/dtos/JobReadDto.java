@@ -1,6 +1,6 @@
-package com.henrikac.cronmonitor.dtos;
+package com.henrikac.heartbeatmonitor.dtos;
 
-import com.henrikac.cronmonitor.enums.JobStatus;
+import com.henrikac.heartbeatmonitor.enums.JobStatus;
 
 import java.time.Instant;
 import java.util.UUID;

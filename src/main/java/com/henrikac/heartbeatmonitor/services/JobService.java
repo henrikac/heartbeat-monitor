@@ -1,10 +1,10 @@
-package com.henrikac.cronmonitor.services;
+package com.henrikac.heartbeatmonitor.services;
 
-import com.henrikac.cronmonitor.dtos.JobCreateDto;
-import com.henrikac.cronmonitor.dtos.JobReadDto;
-import com.henrikac.cronmonitor.mappers.JobMapper;
-import com.henrikac.cronmonitor.models.Job;
-import com.henrikac.cronmonitor.repositories.JobRepository;
+import com.henrikac.heartbeatmonitor.dtos.JobCreateDto;
+import com.henrikac.heartbeatmonitor.dtos.JobReadDto;
+import com.henrikac.heartbeatmonitor.mappers.JobMapper;
+import com.henrikac.heartbeatmonitor.models.Job;
+import com.henrikac.heartbeatmonitor.repositories.JobRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

@@ -1,7 +1,6 @@
-package com.henrikac.cronmonitor.controllers.api;
+package com.henrikac.heartbeatmonitor.controllers.api;
 
-import com.henrikac.cronmonitor.repositories.JobPingRepository;
-import com.henrikac.cronmonitor.services.JobPingService;
+import com.henrikac.heartbeatmonitor.services.JobPingService;
 import lombok.NonNull;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;

@@ -1,4 +1,4 @@
-package com.henrikac.cronmonitor.enums;
+package com.henrikac.heartbeatmonitor.enums;
 
 public enum JobStatus {
     HEALTHY,

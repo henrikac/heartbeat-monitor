@@ -1,10 +1,10 @@
-package com.henrikac.cronmonitor;
+package com.henrikac.heartbeatmonitor;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class CronMonitorApplicationTests {
+class HeartbeatMonitorApplicationTests {
 
 	@Test
 	void contextLoads() {

@@ -1,6 +1,6 @@
-package com.henrikac.cronmonitor.repositories;
+package com.henrikac.heartbeatmonitor.repositories;
 
-import com.henrikac.cronmonitor.models.Job;
+import com.henrikac.heartbeatmonitor.models.Job;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

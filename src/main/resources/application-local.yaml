@@ -1,6 +1,6 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/cron_monitor
+    url: jdbc:postgresql://localhost:5432/heartbeat_monitor
     username: postgres
     password: postgres
   jpa:

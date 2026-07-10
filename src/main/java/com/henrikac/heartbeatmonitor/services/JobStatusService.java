@@ -1,9 +1,9 @@
-package com.henrikac.cronmonitor.services;
+package com.henrikac.heartbeatmonitor.services;
 
-import com.henrikac.cronmonitor.enums.JobStatus;
-import com.henrikac.cronmonitor.models.Job;
-import com.henrikac.cronmonitor.models.JobPing;
-import com.henrikac.cronmonitor.repositories.JobPingRepository;
+import com.henrikac.heartbeatmonitor.enums.JobStatus;
+import com.henrikac.heartbeatmonitor.models.Job;
+import com.henrikac.heartbeatmonitor.models.JobPing;
+import com.henrikac.heartbeatmonitor.repositories.JobPingRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
