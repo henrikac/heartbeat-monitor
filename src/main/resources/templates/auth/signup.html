@@ -12,18 +12,57 @@
 
     <div class="row">
         <div class="col-12 col-md-6 col-lg-4 mx-auto">
-            <form method="POST" th:action="@{/auth/signup}">
+            <form method="POST" th:action="@{/auth/signup}" th:object="${form}">
+                <div class="alert alert-danger"
+                     th:if="${!#fields.hasErrors('email')
+                       and !#fields.hasErrors('password')
+                       and !#fields.hasErrors('confirmPassword')
+                       and #fields.hasGlobalErrors()}"
+                >
+                    <p class="mb-0" th:each="err : ${#fields.globalErrors()}" th:text="${err}"></p>
+                </div>
+
                 <div class="mb-4">
                     <label class="form-label" for="email">Email</label>
-                    <input type="email" id="email" name="username" class="form-control" required/>
+                    <input
+                            th:field="*{email}"
+                            type="email"
+                            id="email"
+                            class="form-control"
+                            required
+                    />
+                    <small class="text-danger d-block mt-1"
+                           th:if="${#fields.hasErrors('email')}"
+                           th:errors="*{email}">
+                    </small>
                 </div>
                 <div class="mb-4">
                     <label class="form-label" for="password">Password</label>
-                    <input type="password" id="password" name="password" class="form-control" required/>
+                    <input
+                            th:field="*{password}"
+                            type="password"
+                            id="password"
+                            class="form-control"
+                            required
+                    />
+                    <small class="text-danger d-block mt-1"
+                           th:if="${#fields.hasErrors('password')}"
+                           th:errors="*{password}">
+                    </small>
                 </div>
                 <div class="mb-4">
                     <label class="form-label" for="confirm-password">Confirm password</label>
-                    <input type="password" id="confirm-password" name="confirm_password" class="form-control" required/>
+                    <input
+                            th:field="*{confirmPassword}"
+                            type="password"
+                            id="confirm-password"
+                            class="form-control"
+                            required
+                    />
+                    <small class="text-danger d-block mt-1"
+                           th:if="${#fields.hasErrors('confirmPassword')}"
+                           th:errors="*{confirmPassword}">
+                    </small>
                 </div>
                 <div class="d-flex justify-content-end">
                     <button type="submit" class="btn btn-primary">Sign up</button>
