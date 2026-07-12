@@ -19,6 +19,7 @@ public class SecurityConfiguration {
                         .anyRequest().authenticated())
                 .formLogin(form -> form
                         .loginPage("/auth/login")
+                        .defaultSuccessUrl("/dashboard")
                         .permitAll())
                 .httpBasic(Customizer.withDefaults()) // TODO: Add API key authentication instead
                 .csrf(csrf -> csrf
