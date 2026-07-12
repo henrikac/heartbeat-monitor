@@ -34,8 +34,4 @@ public class AuthService {
 
         this.userRepository.save(user);
     }
-
-    public Optional<User> findByEmail(String email) {
-        return this.userRepository.findByEmail(email);
-    }
 }
