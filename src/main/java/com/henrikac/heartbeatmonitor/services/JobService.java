@@ -29,8 +29,8 @@ public class JobService {
         return this.jobRepository.save(job);
     }
 
-    public List<Job> findByUser(User user) {
-        return this.jobRepository.findAllByUser(user);
+    public List<Job> findAllByUserId(UUID userId) {
+        return this.jobRepository.findAllByUserId(userId);
     }
 
     public Optional<Job> findByIdAndUserId(UUID id, UUID userId) {

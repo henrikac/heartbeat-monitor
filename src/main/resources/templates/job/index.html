@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+    <head>
+        <title>Jobs</title>
+    </head>
+    <body>
+        <div layout:fragment="content">
+            <h2 class="text-center my-5">Jobs</h2>
+
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th scope="col">Name</th>
+                        <th scope="col">Interval minutes</th>
+                        <th scope="col">Grace minutes</th>
+                        <th scope="col">Paused</th>
+                        <th scope="col">Status</th>
+                        <th scope="col"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="job : ${jobs}">
+                        <td th:text="${job.name}"></td>
+                        <td th:text="${job.intervalMinutes}"></td>
+                        <td th:text="${job.graceMinutes}"></td>
+                        <td th:text="${job.paused}"></td>
+                        <td th:text="${job.status}"></td>
+                        <td class="d-flex justify-content-end">
+                            <a href="#" class="btn btn-primary">View</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </body>
+</html>
