@@ -53,8 +53,4 @@ public class JobService {
     public Optional<Job> findByPingTokenAndUserId(String pingToken, UUID userId) {
         return this.jobRepository.findByPingTokenAndUserId(pingToken, userId);
     }
-
-    public JobReadDto toReadDto(Job job) {
-        return this.jobMapper.toDto(job);
-    }
 }
