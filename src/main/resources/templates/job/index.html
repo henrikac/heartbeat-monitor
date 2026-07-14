@@ -35,7 +35,7 @@
                         <td th:text="${job.paused}" class="align-middle"></td>
                         <td th:text="${job.status}" class="align-middle"></td>
                         <td class="d-flex justify-content-end">
-                            <a href="#" class="btn btn-primary btn-sm">View</a>
+                            <a th:href="@{/jobs/{id}(id=${job.id})}" class="btn btn-primary btn-sm">View</a>
                         </td>
                     </tr>
                 </tbody>

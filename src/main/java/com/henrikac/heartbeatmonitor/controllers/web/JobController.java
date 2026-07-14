@@ -2,8 +2,10 @@ package com.henrikac.heartbeatmonitor.controllers.web;
 
 import com.henrikac.heartbeatmonitor.dtos.JobCreateDto;
 import com.henrikac.heartbeatmonitor.dtos.JobReadDto;
+import com.henrikac.heartbeatmonitor.exceptions.ResourceNotFoundException;
 import com.henrikac.heartbeatmonitor.exceptions.UnknownUserException;
 import com.henrikac.heartbeatmonitor.mappers.JobMapper;
+import com.henrikac.heartbeatmonitor.models.Job;
 import com.henrikac.heartbeatmonitor.security.AuthenticatedUser;
 import com.henrikac.heartbeatmonitor.services.JobService;
 import jakarta.validation.Valid;
@@ -11,13 +13,11 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
+import java.util.UUID;
 
 @Controller
 @RequestMapping("/jobs")
@@ -45,6 +45,18 @@ public class JobController {
                 .toList();
         model.addAttribute("jobs", jobs);
         return "job/index";
+    }
+
+    @GetMapping("/{id}")
+    public String detail(
+            Model model,
+            @PathVariable UUID id,
+            @AuthenticationPrincipal AuthenticatedUser user
+    ) {
+        Job job = this.jobService.findByIdAndUserId(id, user.getId())
+                .orElseThrow(() -> new ResourceNotFoundException("Unable to find the requested job"));
+        model.addAttribute("job", this.jobMapper.toDto(job));
+        return "job/detail";
     }
 
     @GetMapping("/create")
