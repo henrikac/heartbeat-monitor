@@ -1,6 +1,7 @@
 package com.henrikac.heartbeatmonitor.mappers;
 
 import com.henrikac.heartbeatmonitor.dtos.JobCreateDto;
+import com.henrikac.heartbeatmonitor.dtos.JobEditDto;
 import com.henrikac.heartbeatmonitor.dtos.JobReadDto;
 import com.henrikac.heartbeatmonitor.enums.JobStatus;
 import com.henrikac.heartbeatmonitor.models.Job;
@@ -28,6 +29,16 @@ public class JobMapper {
         job.setPaused(false);
 
         return job;
+    }
+
+    public JobEditDto toEditDto(Job job) {
+        return new JobEditDto(
+                job.getName(),
+                job.getDescription(),
+                job.isPaused(),
+                job.getIntervalMinutes(),
+                job.getGraceMinutes()
+        );
     }
 
     public JobReadDto toDto(Job job) {

@@ -1,7 +1,9 @@
 package com.henrikac.heartbeatmonitor.services;
 
 import com.henrikac.heartbeatmonitor.dtos.JobCreateDto;
+import com.henrikac.heartbeatmonitor.dtos.JobEditDto;
 import com.henrikac.heartbeatmonitor.dtos.JobReadDto;
+import com.henrikac.heartbeatmonitor.exceptions.ResourceNotFoundException;
 import com.henrikac.heartbeatmonitor.exceptions.UnknownUserException;
 import com.henrikac.heartbeatmonitor.mappers.JobMapper;
 import com.henrikac.heartbeatmonitor.models.Job;
@@ -39,6 +41,20 @@ public class JobService {
 
         Job job = this.jobMapper.fromCreateDto(dto);
         job.setUser(user);
+        this.jobRepository.save(job);
+    }
+
+    @Transactional
+    public void update(JobEditDto dto, UUID jobId, UUID userId) throws ResourceNotFoundException {
+        Job job = this.jobRepository.findByIdAndUserId(jobId, userId)
+                .orElseThrow(() -> new ResourceNotFoundException("Unable to find the requested job"));
+
+        job.setName(dto.name());
+        job.setDescription(dto.description());
+        job.setPaused(dto.paused());
+        job.setGraceMinutes(dto.graceMinutes());
+        job.setIntervalMinutes(dto.intervalMinutes());
+
         this.jobRepository.save(job);
     }
 

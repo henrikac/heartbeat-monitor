@@ -8,24 +8,34 @@
     </head>
     <body>
         <div layout:fragment="content">
-            <dl>
-                <dt>Name</dt>
-                <dd th:text="${job.name}"></dd>
-                <dt>Description</dt>
-                <dd th:text="${job.description}"></dd>
-                <dt>status</dt>
-                <dd th:text="${job.status}"></dd>
-                <dt>Interval</dt>
-                <dd th:text="${job.intervalMinutes}"></dd>
-                <dt>Grace period</dt>
-                <dd th:text="${job.graceMinutes}"></dd>
-                <dt>Created at</dt>
-                <dd th:text="${job.createdAt}"></dd>
-                <dt>Last updated</dt>
-                <dd th:text="${job.updatedAt}"></dd>
-                <dt>Ping token</dt>
-                <dd th:text="${job.pingToken}"></dd>
-            </dl>
+            <div class="row">
+                <div class="d-flex justify-content-end">
+                    <a th:href="@{/jobs/edit/{id}(id=${job.id})}" class="btn btn-primary my-5">Edit</a>
+                </div>
+            </div>
+
+            <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
+
+            <div class="row">
+                <dl>
+                    <dt>Name</dt>
+                    <dd th:text="${job.name}"></dd>
+                    <dt>Description</dt>
+                    <dd th:text="${job.description}"></dd>
+                    <dt>status</dt>
+                    <dd th:text="${job.status}"></dd>
+                    <dt>Interval</dt>
+                    <dd th:text="${job.intervalMinutes}"></dd>
+                    <dt>Grace period</dt>
+                    <dd th:text="${job.graceMinutes}"></dd>
+                    <dt>Created at</dt>
+                    <dd th:text="${job.createdAt}"></dd>
+                    <dt>Last updated</dt>
+                    <dd th:text="${job.updatedAt}"></dd>
+                    <dt>Ping token</dt>
+                    <dd th:text="${job.pingToken}"></dd>
+                </dl>
+            </div>
         </div>
     </body>
 </html>

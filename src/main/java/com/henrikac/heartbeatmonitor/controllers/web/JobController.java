@@ -1,6 +1,7 @@
 package com.henrikac.heartbeatmonitor.controllers.web;
 
 import com.henrikac.heartbeatmonitor.dtos.JobCreateDto;
+import com.henrikac.heartbeatmonitor.dtos.JobEditDto;
 import com.henrikac.heartbeatmonitor.dtos.JobReadDto;
 import com.henrikac.heartbeatmonitor.exceptions.ResourceNotFoundException;
 import com.henrikac.heartbeatmonitor.exceptions.UnknownUserException;
@@ -86,5 +87,42 @@ public class JobController {
         redirectAttributes.addFlashAttribute("success", "Job created successfully");
 
         return "redirect:/jobs";
+    }
+
+    @GetMapping("/edit/{id}")
+    public String edit(
+            Model model,
+            @PathVariable UUID id,
+            @AuthenticationPrincipal AuthenticatedUser user
+    ) {
+        Job job = this.jobService.findByIdAndUserId(id, user.getId())
+                .orElseThrow(() -> new ResourceNotFoundException("Unable to find the requested job"));
+        JobEditDto dto = this.jobMapper.toEditDto(job);
+        model.addAttribute("jobId", id);
+        model.addAttribute("form", dto);
+        return "job/edit";
+    }
+
+    @PostMapping("/edit/{id}")
+    public String edit(
+            @PathVariable UUID id,
+            @Valid @ModelAttribute("form") JobEditDto jobEditDto,
+            BindingResult bindingResult,
+            Model model,
+            @AuthenticationPrincipal AuthenticatedUser user,
+            RedirectAttributes redirectAttributes
+    ) {
+        model.addAttribute("jobId", id);
+
+        if (bindingResult.hasErrors()) {
+            return "job/edit";
+        }
+
+        this.jobService.update(jobEditDto, id, user.getId());
+
+        redirectAttributes.addFlashAttribute("success", "Job updated successfully");
+        redirectAttributes.addAttribute("id", id);
+
+        return "redirect:/jobs/{id}";
     }
 }
