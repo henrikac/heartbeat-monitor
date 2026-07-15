@@ -17,28 +17,46 @@
             <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
 
             <div class="row">
-                <dl>
-                    <dt>Name</dt>
-                    <dd th:text="${job.name}"></dd>
-                    <dt>Description</dt>
-                    <dd th:text="${job.description}"></dd>
-                    <dt>status</dt>
-                    <dd th:text="${job.status}"></dd>
-                    <dt>Interval</dt>
-                    <dd th:text="${job.intervalMinutes}"></dd>
-                    <dt>Grace period</dt>
-                    <dd th:text="${job.graceMinutes}"></dd>
-                    <dt>Created at</dt>
-                    <dd th:text="${job.createdAt}"></dd>
-                    <dt>Last updated</dt>
-                    <dd th:text="${job.updatedAt}"></dd>
-                    <dt>Ping token</dt>
-                    <dd th:text="${job.pingToken}"></dd>
-                </dl>
+                <div class="col-12 col-lg-6">
+                    <dl>
+                        <dt>Name</dt>
+                        <dd th:text="${job.name}"></dd>
+                        <dt>Description</dt>
+                        <dd th:text="${job.description}"></dd>
+                        <dt>Status</dt>
+                        <dd th:text="${job.status}"></dd>
+                        <dt>Interval</dt>
+                        <dd th:text="${job.intervalMinutes}"></dd>
+                        <dt>Grace period</dt>
+                        <dd th:text="${job.graceMinutes}"></dd>
+                        <dt>Created at</dt>
+                        <dd th:text="${job.createdAt}"></dd>
+                        <dt>Last updated</dt>
+                        <dd th:text="${job.updatedAt}"></dd>
+                        <dt>Ping token</dt>
+                        <dd th:text="${job.pingToken}"></dd>
+                    </dl>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th scope="col">Status</th>
+                                <th scope="col">Received at</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="ping : ${pings}">
+                                <td class="align-middle" th:text="${ping.status}"></td>
+                                <td class="align-middle" th:text="${ping.receivedAt}"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
             <div class="d-flex justify-content-end">
-                <form method="POST" th:action="@{/jobs/delete/{id}(id=${job.id})}" onsubmit="return confirm('Are you sure you want delete this job?');">
+                <form method="POST" th:action="@{/jobs/delete/{id}(id=${job.id})}" onsubmit="return confirm('Are you sure you want to delete this job?');">
                     <button type="submit" class="btn btn-danger">Delete</button>
                 </form>
             </div>
