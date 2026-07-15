@@ -73,7 +73,7 @@ public class JobService {
         return this.jobRepository.findByIdAndUserId(id, userId);
     }
 
-    public Optional<Job> findByPingTokenAndUserId(String pingToken, UUID userId) {
-        return this.jobRepository.findByPingTokenAndUserId(pingToken, userId);
+    public Optional<Job> findByPingToken(String pingToken) {
+        return this.jobRepository.findByPingToken(pingToken);
     }
 }

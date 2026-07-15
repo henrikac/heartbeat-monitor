@@ -10,7 +10,6 @@ import org.springframework.stereotype.Service;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 
 @Service
 public class JobPingService {
@@ -23,8 +22,8 @@ public class JobPingService {
         this.jobService = jobService;
     }
 
-    public Optional<JobPing> recordPing(String pingToken, UUID userId) {
-        return this.jobService.findByPingTokenAndUserId(pingToken, userId)
+    public Optional<JobPing> recordPing(String pingToken) {
+        return this.jobService.findByPingToken(pingToken)
                 .map(job -> {
                     JobPing ping = new JobPing();
                     ping.setJob(job);

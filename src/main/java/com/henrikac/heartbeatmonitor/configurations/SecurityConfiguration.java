@@ -2,7 +2,6 @@ package com.henrikac.heartbeatmonitor.configurations;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -14,6 +13,7 @@ public class SecurityConfiguration {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/api/pings/**").permitAll()
                         .requestMatchers("/auth/**").permitAll()
                         .requestMatchers("/css/**", "/js/**", "/images/**").permitAll()
                         .anyRequest().authenticated())
@@ -21,7 +21,6 @@ public class SecurityConfiguration {
                         .loginPage("/auth/login")
                         .defaultSuccessUrl("/dashboard")
                         .permitAll())
-                .httpBasic(Customizer.withDefaults()) // TODO: Add API key authentication instead
                 .csrf(csrf -> csrf
                         .ignoringRequestMatchers("/api/pings/**"))
                 .logout(logout -> logout

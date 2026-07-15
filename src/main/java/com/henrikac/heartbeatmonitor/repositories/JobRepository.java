@@ -8,7 +8,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface JobRepository extends JpaRepository<Job, UUID> {
-    Optional<Job> findByPingTokenAndUserId(String pingToken, UUID userId);
+    Optional<Job> findByPingToken(String pingToken);
     Optional<Job> findByIdAndUserId(UUID id, UUID userId);
     List<Job> findAllByUserId(UUID userId);
 }

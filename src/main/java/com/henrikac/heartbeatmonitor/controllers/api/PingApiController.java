@@ -1,10 +1,8 @@
 package com.henrikac.heartbeatmonitor.controllers.api;
 
-import com.henrikac.heartbeatmonitor.security.AuthenticatedUser;
 import com.henrikac.heartbeatmonitor.services.JobPingService;
 import lombok.NonNull;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -20,11 +18,8 @@ public class PingApiController {
     }
 
     @PostMapping("/{pingToken}")
-    public ResponseEntity<@NonNull Void> ping(
-            @PathVariable String pingToken,
-            @AuthenticationPrincipal AuthenticatedUser user
-    ) {
-        if (this.jobPingService.recordPing(pingToken, user.getId()).isEmpty()) {
+    public ResponseEntity<@NonNull Void> ping(@PathVariable String pingToken) {
+        if (this.jobPingService.recordPing(pingToken).isEmpty()) {
             return ResponseEntity.notFound().build();
         }
 
