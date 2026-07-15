@@ -36,6 +36,12 @@
                     <dd th:text="${job.pingToken}"></dd>
                 </dl>
             </div>
+
+            <div class="d-flex justify-content-end">
+                <form method="POST" th:action="@{/jobs/delete/{id}(id=${job.id})}" onsubmit="return confirm('Are you sure you want delete this job?');">
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </form>
+            </div>
         </div>
     </body>
 </html>

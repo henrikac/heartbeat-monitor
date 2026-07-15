@@ -58,6 +58,13 @@ public class JobService {
         this.jobRepository.save(job);
     }
 
+    @Transactional
+    public void delete(UUID jobId, UUID userId) {
+        Job job = this.jobRepository.findByIdAndUserId(jobId, userId)
+                .orElseThrow(() -> new ResourceNotFoundException("Unable to find the requested job"));
+        this.jobRepository.delete(job);
+    }
+
     public List<Job> findAllByUserId(UUID userId) {
         return this.jobRepository.findAllByUserId(userId);
     }

@@ -125,4 +125,15 @@ public class JobController {
 
         return "redirect:/jobs/{id}";
     }
+
+    @PostMapping("/delete/{id}")
+    public String delete(
+            @PathVariable UUID id,
+            @AuthenticationPrincipal AuthenticatedUser user,
+            RedirectAttributes redirectAttributes
+    ) {
+        this.jobService.delete(id, user.getId());
+        redirectAttributes.addFlashAttribute("success", "Job was deleted successfully");
+        return "redirect:/jobs";
+    }
 }
