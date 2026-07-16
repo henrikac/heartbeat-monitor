@@ -1,5 +1,6 @@
 package com.henrikac.heartbeatmonitor.controllers.api;
 
+import com.henrikac.heartbeatmonitor.enums.PingStatus;
 import com.henrikac.heartbeatmonitor.services.JobPingService;
 import lombok.NonNull;
 import org.springframework.http.ResponseEntity;
@@ -18,8 +19,17 @@ public class PingApiController {
     }
 
     @PostMapping("/{pingToken}")
-    public ResponseEntity<@NonNull Void> ping(@PathVariable String pingToken) {
-        if (this.jobPingService.recordPing(pingToken).isEmpty()) {
+    public ResponseEntity<@NonNull Void> recordSuccessfulPing(@PathVariable String pingToken) {
+        if (this.jobPingService.recordPing(pingToken, PingStatus.SUCCESS).isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/{pingToken}/failed")
+    public ResponseEntity<@NonNull Void> recordFailedPing(@PathVariable String pingToken) {
+        if (this.jobPingService.recordPing(pingToken, PingStatus.FAILURE).isEmpty()) {
             return ResponseEntity.notFound().build();
         }
 

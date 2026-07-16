@@ -22,12 +22,12 @@ public class JobPingService {
         this.jobService = jobService;
     }
 
-    public Optional<JobPing> recordPing(String pingToken) {
+    public Optional<JobPing> recordPing(String pingToken, PingStatus status) {
         return this.jobService.findByPingToken(pingToken)
                 .map(job -> {
                     JobPing ping = new JobPing();
                     ping.setJob(job);
-                    ping.setStatus(PingStatus.SUCCESS);
+                    ping.setStatus(status);
                     ping.setReceivedAt(Instant.now());
 
                     return this.jobPingRepository.save(ping);

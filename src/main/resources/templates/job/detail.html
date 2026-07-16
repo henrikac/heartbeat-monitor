@@ -24,7 +24,12 @@
                         <dt>Description</dt>
                         <dd th:text="${job.description}"></dd>
                         <dt>Status</dt>
-                        <dd th:text="${job.status}"></dd>
+                        <dd th:switch="${job.status.name()}">
+                            <span th:case="'FAILING'" class="text-danger fw-bold" th:text="${job.status}"></span>
+                            <span th:case="'MISSED'" class="text-danger fw-bold" th:text="${job.status}"></span>
+                            <span th:case="'HEALTHY'" class="text-success fw-bold" th:text="${job.status}"></span>
+                            <span th:case="*" th:text="${job.status}" class="text-secondary"></span>
+                        </dd>
                         <dt>Interval</dt>
                         <dd th:text="${job.intervalMinutes}"></dd>
                         <dt>Grace period</dt>
@@ -33,8 +38,25 @@
                         <dd th:text="${job.createdAt}"></dd>
                         <dt>Last updated</dt>
                         <dd th:text="${job.updatedAt}"></dd>
-                        <dt>Ping token</dt>
-                        <dd th:text="${job.pingToken}"></dd>
+                        <dt>Ping endpoints</dt>
+                        <dd>
+                            <div class="my-2">
+                                <div class="fw-semibold">Success</div>
+                                <span class="badge text-bg-secondary">POST</span>
+                                <code th:text="@{/api/pings/{token}(token=${job.pingToken})}"></code>
+                            </div>
+
+                            <div>
+                                <div class="fw-semibold">Failure</div>
+                                <span class="badge text-bg-secondary">POST</span>
+                                <code th:text="@{/api/pings/{token}/failed(token=${job.pingToken})}"></code>
+                            </div>
+
+                            <small class="text-body-secondary d-block mt-2">
+                                Send a request after each run. Use the failure endpoint when the job exits with an error.
+                                Treat these paths as secrets because the token authorizes the request.
+                            </small>
+                        </dd>
                     </dl>
                 </div>
                 <div class="col-12 col-lg-6">

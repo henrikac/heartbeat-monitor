@@ -33,7 +33,12 @@
                         <td th:text="${job.intervalMinutes}" class="align-middle"></td>
                         <td th:text="${job.graceMinutes}" class="align-middle"></td>
                         <td th:text="${job.paused}" class="align-middle"></td>
-                        <td th:text="${job.status}" class="align-middle"></td>
+                        <td th:switch="${job.status.name()}" class="align-middle">
+                            <span th:case="'FAILING'" class="text-danger fw-bold" th:text="${job.status}"></span>
+                            <span th:case="'MISSED'" class="text-danger fw-bold" th:text="${job.status}"></span>
+                            <span th:case="'HEALTHY'" class="text-success fw-bold" th:text="${job.status}"></span>
+                            <span th:case="*" th:text="${job.status}" class="text-secondary"></span>
+                        </td>
                         <td class="d-flex justify-content-end">
                             <a th:href="@{/jobs/{id}(id=${job.id})}" class="btn btn-primary btn-sm">View</a>
                         </td>

@@ -1,6 +1,7 @@
 package com.henrikac.heartbeatmonitor.services;
 
 import com.henrikac.heartbeatmonitor.enums.JobStatus;
+import com.henrikac.heartbeatmonitor.enums.PingStatus;
 import com.henrikac.heartbeatmonitor.models.Job;
 import com.henrikac.heartbeatmonitor.models.JobPing;
 import com.henrikac.heartbeatmonitor.repositories.JobPingRepository;
@@ -32,8 +33,14 @@ public class JobStatusService {
                 .plus(job.getIntervalMinutes(), ChronoUnit.MINUTES)
                 .plus(job.getGraceMinutes(), ChronoUnit.MINUTES);
 
-        return Instant.now().isBefore(missedAfter)
-                ? JobStatus.HEALTHY
-                : JobStatus.MISSED;
+        if (!Instant.now().isBefore(missedAfter)) {
+            return JobStatus.MISSED;
+        }
+
+        if (lastPing.getStatus() == PingStatus.FAILURE) {
+            return JobStatus.FAILING;
+        }
+
+        return JobStatus.HEALTHY;
     }
 }
