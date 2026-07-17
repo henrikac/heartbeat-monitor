@@ -75,6 +75,17 @@ public class JobController {
         return "job/detail";
     }
 
+    @PostMapping("/{id}/rotate-ping-token")
+    public String rotatePingToken(
+            @PathVariable UUID id,
+            @AuthenticationPrincipal AuthenticatedUser user,
+            RedirectAttributes redirectAttributes
+    ) {
+        this.jobService.rotatePingToken(id, user.getId());
+        redirectAttributes.addFlashAttribute("success", "Ping token was successfully rotated");
+        return "redirect:/jobs/{id}";
+    }
+
     @GetMapping("/create")
     public String create(Model model) {
         model.addAttribute("form", new JobCreateDto("", "", 1, 0));

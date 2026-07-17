@@ -8,8 +8,6 @@ import com.henrikac.heartbeatmonitor.models.Job;
 import com.henrikac.heartbeatmonitor.services.JobStatusService;
 import org.springframework.stereotype.Component;
 
-import java.util.UUID;
-
 @Component
 public class JobMapper {
     private final JobStatusService jobStatusService;
@@ -25,7 +23,6 @@ public class JobMapper {
         job.setDescription(dto.description());
         job.setIntervalMinutes(dto.intervalMinutes());
         job.setGraceMinutes(dto.graceMinutes());
-        job.setPingToken(generatePingToken());
         job.setPaused(false);
 
         return job;
@@ -56,9 +53,5 @@ public class JobMapper {
                 job.getCreatedAt(),
                 job.getUpdatedAt()
         );
-    }
-
-    private String generatePingToken() {
-        return UUID.randomUUID().toString().replace("-", "");
     }
 }

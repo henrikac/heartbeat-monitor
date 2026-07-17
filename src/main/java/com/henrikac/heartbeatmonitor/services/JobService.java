@@ -9,6 +9,7 @@ import com.henrikac.heartbeatmonitor.mappers.JobMapper;
 import com.henrikac.heartbeatmonitor.models.Job;
 import com.henrikac.heartbeatmonitor.models.User;
 import com.henrikac.heartbeatmonitor.repositories.JobRepository;
+import com.henrikac.heartbeatmonitor.security.PingTokenGenerator;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
@@ -22,15 +23,19 @@ public class JobService {
 
     private final JobRepository jobRepository;
 
+    private final PingTokenGenerator pingTokenGenerator;
+
     private final UserService userService;
 
     public JobService(
             JobRepository jobRepository,
             JobMapper jobMapper,
+            PingTokenGenerator pingTokenGenerator,
             UserService userService
     ) {
         this.jobRepository = jobRepository;
         this.jobMapper = jobMapper;
+        this.pingTokenGenerator = pingTokenGenerator;
         this.userService = userService;
     }
 
@@ -40,6 +45,7 @@ public class JobService {
                 .orElseThrow(() -> new UnknownUserException("Unable to find user with id " + userId));
 
         Job job = this.jobMapper.fromCreateDto(dto);
+        job.setPingToken(this.pingTokenGenerator.generate());
         job.setUser(user);
         this.jobRepository.save(job);
     }
@@ -63,6 +69,14 @@ public class JobService {
         Job job = this.jobRepository.findByIdAndUserId(jobId, userId)
                 .orElseThrow(() -> new ResourceNotFoundException("Unable to find the requested job"));
         this.jobRepository.delete(job);
+    }
+
+    @Transactional
+    public void rotatePingToken(UUID jobId, UUID userId) {
+        Job job = this.jobRepository.findByIdAndUserId(jobId, userId)
+                .orElseThrow(() -> new ResourceNotFoundException("Unable to find the requested job"));
+        job.setPingToken(this.pingTokenGenerator.generate());
+        this.jobRepository.save(job);
     }
 
     public List<Job> findAllByUserId(UUID userId) {
