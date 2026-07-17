@@ -9,6 +9,7 @@ The project is built as a server-rendered Spring Boot application and is current
 - User registration and form-based authentication
 - User-owned jobs with create, read, update, and delete operations
 - Unique secret ping token for each job
+- Ping token rotation with immediate invalidation of the previous token
 - Separate endpoints for successful and failed runs
 - Recent ping history on the job detail page
 - Configurable interval and grace period
@@ -86,13 +87,14 @@ curl -X POST http://localhost:8080/api/pings/<token>/failed
 
 A valid token returns `204 No Content`. An unknown token returns `404 Not Found`.
 
-The token authorizes the request and must be treated as a secret. The ping endpoints do not require a login so they can be called by cron jobs and external systems.
+The token authorizes the request and must be treated as a secret. The ping endpoints do not require a login so they can be called by cron jobs and external systems. Rotating a token immediately invalidates the previous token, and existing integrations must be updated with the new endpoint.
 
 ## Security model
 
 - Web pages require an authenticated session, except for login and signup.
 - Jobs are queried and modified using both the job ID and authenticated user ID.
 - Passwords are hashed with BCrypt.
+- Ping tokens can be rotated if they are exposed or otherwise compromised.
 - CSRF protection is enabled for web requests.
 - CSRF protection is disabled only for the token-authenticated ping endpoints.
 
@@ -117,7 +119,7 @@ Database migrations are located in `src/main/resources/db/migration`, and Thymel
 
 ## Production status
 
-Heartbeat Monitor is not production-ready yet. Before a live deployment, it still needs production configuration, HTTPS, token rotation, database backups, broader automated test coverage, ping retention, endpoint rate limiting, and notifications for failing or missed jobs.
+Heartbeat Monitor is not production-ready yet. Before a live deployment, it still needs production configuration, HTTPS, database backups, broader automated test coverage, ping retention, endpoint rate limiting, and notifications for failing or missed jobs.
 
 ## License
 
