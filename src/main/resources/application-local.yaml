@@ -6,3 +6,10 @@ spring:
   jpa:
     hibernate:
       ddl-auto: validate
+  mail:
+    host: localhost
+    port: 1025
+
+app:
+  mail:
+    from: no-reply@heartbeat-monitor.test

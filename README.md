@@ -45,13 +45,13 @@ The project is built as a server-rendered Spring Boot application and is current
 - Java 25
 - Docker with Docker Compose
 
-### Start the database
+### Start local services
 
 ```bash
-docker compose up -d database
+docker compose up -d
 ```
 
-The local database runs on `localhost:5432` with the settings defined in `application-local.yaml` and `compose.yaml`.
+The local database runs on `localhost:5432` with the settings defined in `application-local.yaml` and `compose.yaml`. Mailpit receives local development emails over SMTP on `localhost:1025`, and its web interface is available at [http://localhost:8025](http://localhost:8025).
 
 ### Start the application
 
