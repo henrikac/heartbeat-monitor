@@ -61,7 +61,8 @@
                                 <form
                                         th:action="@{/jobs/{id}/rotate-ping-token(id=${job.id})}"
                                         method="POST"
-                                        onsubmit="return confirm('Are you sure that you want to rotate the ping token for this job?');"
+                                        onsubmit="return confirm('Rotating the ping token will immediately invalidate the current token. Existing integrations must be updated.
+  Continue?');"
                                 >
                                     <button type="submit" class="btn btn-danger btn-sm">Rotate token</button>
                                 </form>
